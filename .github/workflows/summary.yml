@@ -1,0 +1,25 @@
+name: Maintain public profile summary
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 23 * * *'
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: readme-summary
+jobs:
+  update:
+    if: github.repository_owner == 'quantdash-net' && github.event.repository.visibility == 'public' && github.ref_name == github.event.repository.default_branch && !github.event.repository.fork
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Fetch pinned summary utility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -H 'Accept:application/vnd.github.raw+json' 'repos/quantdash-net/quantdash-net/contents/summary.py?ref=2adb5dfff2f5fe0301b37437baa31c6dc8f4b562' > summary.py
+      - name: Check public README and write only if needed
+        env:
+          PROFILE_ACTIONS_TOKEN: ${{ github.token }}
+          SUMMARY_WRITE_TOKEN: ${{ github.token }}
+        run: python3 -I summary.py
