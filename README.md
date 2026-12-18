@@ -1,5 +1,8 @@
 # QuantDash Python Examples
 
+<!-- profile-summary: 用 Python 查询多市场行情快照和复权 K 线 -->
+<!-- 项目功能变更时，同步核对并更新上方的主页简介。 -->
+
 [![PyPI](https://img.shields.io/pypi/v/quantdash?style=flat-square)](https://pypi.org/project/quantdash/)
 [![Python](https://img.shields.io/pypi/pyversions/quantdash?style=flat-square)](https://pypi.org/project/quantdash/)
 [![License: MIT](https://img.shields.io/badge/examples_license-MIT-yellow?style=flat-square)](LICENSE)
