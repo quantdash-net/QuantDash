@@ -17,7 +17,7 @@ QuantDash 是面向开发者和量化研究员的多市场金融数据服务，�
 
 > 请认准官方域名 `quantdash.net`、API 域名 `api.quantdash.net` 和 GitHub 账号 `quantdash-net`。
 
-**已有 AKShare 脚本？** 可以先[在本地生成迁移报告](#检查-akshare-脚本)，无需 API Key。也可以查看[迁移工具与兼容范围](https://github.com/quantdash-net/quantdash-akshare-adapter?utm_source=quantdash&utm_medium=readme&utm_campaign=akshare_migration)。
+**已有 AKShare 脚本？** [在线体验 AKShare 迁移工具](https://quantdash-akshare.caiqing020824.chatgpt.site/?from=quantdash)，查看交互式报告、对比行情样本或生成单股核对脚本。无需登录或 API Key。也可以[在本机扫描自己的项目](#检查-akshare-脚本)。
 
 ## 快速开始
 
@@ -115,7 +115,7 @@ quotes = qd.quotes.get(
 
 ## 检查 AKShare 脚本
 
-安装 [uv](https://docs.astral.sh/uv/) 后，在原项目目录运行以下命令。首次安装工具和依赖需要联网。扫描时源码留在本地，工具不会修改源文件。
+先[在线查看示例报告](https://quantdash-akshare.caiqing020824.chatgpt.site/report/)，或查看 [Adapter 项目和兼容范围](https://github.com/quantdash-net/quantdash-akshare-adapter?utm_source=quantdash&utm_medium=readme&utm_campaign=akshare_migration)。要检查自己的代码，请安装 [uv](https://docs.astral.sh/uv/) 和 Git，在原项目目录运行以下命令。首次安装工具和依赖需要联网。扫描时源码留在本地，工具不会修改源文件。
 
 ```bash
 uvx --from git+https://github.com/quantdash-net/quantdash-akshare-adapter.git@3b9ccddb0b2bb1bb44836c8be3aae171ee0e86b9 quantdash-migrate scan . --html
