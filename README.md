@@ -17,6 +17,8 @@ QuantDash 是面向开发者和量化研究员的多市场金融数据服务，�
 
 > 请认准官方域名 `quantdash.net`、API 域名 `api.quantdash.net` 和 GitHub 账号 `quantdash-net`。
 
+**已有 AKShare 脚本？** 可以先[在本地生成迁移报告](#检查-akshare-脚本)，无需 API Key。也可以查看[迁移工具与兼容范围](https://github.com/quantdash-net/quantdash-akshare-adapter?utm_source=quantdash&utm_medium=readme&utm_campaign=akshare_migration)。
+
 ## 快速开始
 
 ### 1. 获取 API Key
@@ -110,6 +112,16 @@ quotes = qd.quotes.get(
 - `backward`：后复权；
 - `none`：不复权；
 - `forward_additive` / `backward_additive`：加法复权。
+
+## 检查 AKShare 脚本
+
+安装 [uv](https://docs.astral.sh/uv/) 后，在原项目目录运行以下命令。首次安装工具和依赖需要联网。扫描时源码留在本地，工具不会修改源文件。
+
+```bash
+uvx --from git+https://github.com/quantdash-net/quantdash-akshare-adapter.git@3b9ccddb0b2bb1bb44836c8be3aae171ee0e86b9 quantdash-migrate scan . --html
+```
+
+打开当前目录下的 `quantdash-migration-report.html`，按「可先对照」「需核对」「保留原调用」查看结果。即使标为「可先对照」，也要先核对同一交易日的复权口径和成交量单位，再决定是否替换。
 
 ## 市场与代码格式
 
