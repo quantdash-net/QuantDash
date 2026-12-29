@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pandas as pd
 
@@ -10,7 +10,7 @@ import quickstart
 class FakeKlines:
     def get(self, *args, **kwargs):
         assert args == ("600519.SH",)
-        assert kwargs["adjust"] == "forward"
+        assert kwargs == dict(period="1d", count=5, adjust="none", to_dataframe=True)
         return pd.DataFrame(
             [
                 {
@@ -41,6 +41,12 @@ class FakeQuotes:
 
 
 class FakeClient:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
+
     def __init__(self):
         self.klines = FakeKlines()
         self.quotes = FakeQuotes()
@@ -73,3 +79,28 @@ def test_preview_rejects_schema_drift():
         assert "last_price" in str(exc)
     else:
         raise AssertionError("preview should reject missing columns")
+
+
+def test_pool_requires_explicit_opt_in(capsys, monkeypatch):
+    monkeypatch.setenv("QUANTDASH_API_KEY", "fixture")
+    fake = FakeClient()
+    exc = RuntimeError("never-print-this")
+    exc.status_code = 403
+    fake.quotes.get = Mock(side_effect=exc)
+    with patch("quickstart.QuantDash", return_value=fake):
+        assert quickstart.main() == 0
+        fake.quotes.get.assert_not_called()
+        assert quickstart.main(all_market=True) == 1
+        fake.quotes.get.assert_called_once_with(universes="CN_Stock", to_dataframe=True)
+    output = capsys.readouterr().out
+    assert "单股日线已成功" in output and "--all-market" in output
+    assert "never-print-this" not in output
+
+
+def test_full_example_and_empty_data(monkeypatch):
+    monkeypatch.setenv("QUANTDASH_API_KEY", "fixture")
+    fake = FakeClient()
+    with patch("quickstart.QuantDash", return_value=fake):
+        assert quickstart.main(all_market=True) == 0
+        fake.klines.get = Mock(return_value=pd.DataFrame())
+        assert quickstart.main() == 1
